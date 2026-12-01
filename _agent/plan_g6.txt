@@ -1,0 +1,2 @@
+run tail -4 /root/autodl-tmp/work/开发源码/logs/panel-d40.log
+run cd /root/autodl-tmp/work/开发源码 && /root/autodl-tmp/work/venv/bin/python /root/autodl-tmp/work/weighted_select.py panel d43,d40,d42,d45,upper42,v7s43,v7s44,v9base,v10s44 2>&1 | tail -8

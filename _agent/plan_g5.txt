@@ -1,0 +1,2 @@
+put _agent\panel_d40.sh /root/autodl-tmp/work/panel_d40.sh
+runfile _agent\panel_d40.sh
