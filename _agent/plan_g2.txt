@@ -1,0 +1,2 @@
+runfile _agent\stat_new.sh
+run cd /root/autodl-tmp/work/开发源码 && for n in v11-dual-40ep p1-ce p1-supcon; do printf '%-16s ' ; tail -1 runs//history.jsonl 2>/dev/null || echo '(无)'; done

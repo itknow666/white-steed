@@ -1,0 +1,1 @@
+run cd /root/autodl-tmp/work/开发源码 && for n in v11-dual-40ep p1-supcon p1-ce; do printf '%-16s ' $n; tail -1 runs/$n/history.jsonl 2>/dev/null || echo none; done; echo '--- summaries ---'; ls runs/*/summary.json | tr '\n' ' '; echo; date '+%H:%M'

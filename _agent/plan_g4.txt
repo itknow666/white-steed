@@ -1,0 +1,1 @@
+run cat /root/autodl-tmp/work/开发源码/runs/v11-dual-40ep/summary.json 2>/dev/null || tail -1 /root/autodl-tmp/work/开发源码/runs/v11-dual-40ep/history.jsonl; echo ---; cat /root/autodl-tmp/work/开发源码/runs/p1-supcon/summary.json; echo ---; cat /root/autodl-tmp/work/开发源码/runs/p1-ce/summary.json; date '+%H:%M'
