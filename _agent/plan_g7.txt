@@ -1,0 +1,2 @@
+put _agent\tidy.sh /root/autodl-tmp/work/tidy.sh
+runfile _agent\tidy.sh
