@@ -17,14 +17,22 @@ mkdir -p logs
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONUNBUFFERED=1
 
 # 0) 磁盘守卫：少于 16 GB 直接退出，别把盘写满
+#    只在「需要建缓存」时才检查——缓存已经建好时不该再拦。
 AVAIL=$(df -BG --output=avail /root/autodl-tmp | tail -1 | tr -dc '0-9')
 echo "[p3] 可用空间 ${AVAIL} GB（32 帧 192 缓存约需 11.6 GB）"
-if [ "${AVAIL:-0}" -lt 16 ]; then
-  echo "[p3] 空间不足。可先删掉失败的试验包：rm -rf /root/autodl-tmp/work/pkg_v5 /root/autodl-tmp/work/pkg_v6"
+if [ ! -f "$CACHE/manifest.json" ] && [ "${AVAIL:-0}" -lt 16 ]; then
+  echo "[p3] 空间不足。可先删掉失败的试验包与续训检查点："
+  echo "       rm -rf /root/autodl-tmp/work/pkg_v* /root/autodl-tmp/work/开发源码/runs/*/last_ema.pt"
   exit 1
 fi
 
 # 1) 32 帧缓存（并行解码，48 进程）
+#    如果上次建到一半被打断，目录存在但没有 manifest.json —— make_upper_cache 会直接
+#    报「输出已存在」，必须先清掉，否则 P3 永远起不来。
+if [ -d "$CACHE" ] && [ ! -f "$CACHE/manifest.json" ]; then
+  echo "[p3] 清理上次未完成的缓存目录 $CACHE"
+  rm -rf "$CACHE"
+fi
 if [ ! -f "$CACHE/manifest.json" ]; then
   echo "[p3] 建 32 帧 192 缓存"
   $V make_upper_cache.py --view global --output "$CACHE" --size 192 --frames 32 --workers 48 || exit 1
