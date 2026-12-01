@@ -1,0 +1,2 @@
+put _agent\wrapup.sh /root/autodl-tmp/work/wrapup.sh
+runfile _agent\wrapup.sh

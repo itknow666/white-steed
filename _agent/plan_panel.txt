@@ -1,0 +1,2 @@
+put _agent\eval_panel.py /root/autodl-tmp/work/eval_panel.py
+runfile _agent\step4_panel.sh

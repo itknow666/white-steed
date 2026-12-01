@@ -1,0 +1,2 @@
+put _agent\late_launch.sh /root/autodl-tmp/work/late_launch.sh
+runfile _agent\late_launch.sh

@@ -1,0 +1,2 @@
+runfile _agent\status5.sh
+run cd /root/autodl-tmp/work/开发源码 && ls panel && tail -3 logs/panel-v7.log

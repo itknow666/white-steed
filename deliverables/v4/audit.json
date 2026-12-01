@@ -1,0 +1,111 @@
+{
+  "fallback_n": 20,
+  "fallback_error_rate": 80.0,
+  "pairs": [
+    {
+      "true": 9,
+      "pred": 10,
+      "count": 4
+    },
+    {
+      "true": 38,
+      "pred": 19,
+      "count": 3
+    },
+    {
+      "true": 22,
+      "pred": 21,
+      "count": 3
+    },
+    {
+      "true": 35,
+      "pred": 29,
+      "count": 3
+    },
+    {
+      "true": 29,
+      "pred": 28,
+      "count": 3
+    },
+    {
+      "true": 20,
+      "pred": 19,
+      "count": 3
+    },
+    {
+      "true": 14,
+      "pred": 11,
+      "count": 3
+    },
+    {
+      "true": 19,
+      "pred": 37,
+      "count": 2
+    },
+    {
+      "true": 6,
+      "pred": 23,
+      "count": 2
+    },
+    {
+      "true": 11,
+      "pred": 8,
+      "count": 2
+    },
+    {
+      "true": 21,
+      "pred": 22,
+      "count": 2
+    },
+    {
+      "true": 21,
+      "pred": 26,
+      "count": 2
+    },
+    {
+      "true": 23,
+      "pred": 27,
+      "count": 2
+    },
+    {
+      "true": 35,
+      "pred": 34,
+      "count": 2
+    },
+    {
+      "true": 32,
+      "pred": 37,
+      "count": 2
+    },
+    {
+      "true": 13,
+      "pred": 12,
+      "count": 2
+    },
+    {
+      "true": 34,
+      "pred": 36,
+      "count": 2
+    },
+    {
+      "true": 10,
+      "pred": 11,
+      "count": 2
+    },
+    {
+      "true": 23,
+      "pred": 7,
+      "count": 2
+    },
+    {
+      "true": 6,
+      "pred": 7,
+      "count": 2
+    }
+  ],
+  "subjects": {
+    "user1": 71.81208053691275,
+    "user16": 80.64516129032258,
+    "user23": 70.99236641221374
+  }
+}

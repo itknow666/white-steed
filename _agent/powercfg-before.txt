@@ -1,0 +1,3 @@
+﻿active_scheme=b8a2c9f4-7d3e-4a1b-9c2f-5e8d6a3b1c4f
+sleep_ac=    当前交流电源设置索引: 0x000000b4
+monitor_ac=    当前交流电源设置索引: 0x000000b4

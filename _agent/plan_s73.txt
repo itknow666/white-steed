@@ -1,0 +1,1 @@
+run date '+%H:%M'; ls /root/autodl-tmp/work/开发源码/runs | grep -E 'p1-|v11-dual-40ep' || echo '(无残留实验目录)'

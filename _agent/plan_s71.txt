@@ -1,0 +1,3 @@
+put 开发源码\run_all_next.sh /root/autodl-tmp/work/开发源码/run_all_next.sh
+put _agent\eval_panel2.py /root/autodl-tmp/work/eval_panel2.py
+run chmod +x /root/autodl-tmp/work/开发源码/run_all_next.sh; bash -n /root/autodl-tmp/work/开发源码/run_all_next.sh && echo 'all-next 语法 ok'; date '+%H:%M'

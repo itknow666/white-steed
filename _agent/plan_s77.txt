@@ -1,0 +1,2 @@
+put 实验记录.md /root/autodl-tmp/work/实验记录.md
+run date '+%H:%M'; wc -l "/root/autodl-tmp/work/实验记录.md"; nvidia-smi --query-gpu=memory.used --format=csv,noheader

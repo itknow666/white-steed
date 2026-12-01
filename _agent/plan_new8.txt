@@ -1,0 +1,2 @@
+put _agent\add_p1ce.sh /root/autodl-tmp/work/add_p1ce.sh
+runfile _agent\add_p1ce.sh

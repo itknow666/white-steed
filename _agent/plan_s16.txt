@@ -1,0 +1,2 @@
+put _agent\start_upper2.sh /root/autodl-tmp/work/start_upper2.sh
+runfile _agent\start_upper2.sh

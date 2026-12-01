@@ -1,0 +1,1 @@
+run pkill -f 'train_dual.py.*hb43' ; sleep 2; pgrep -af train_dual.py | head -3; echo ---; tail -2 /root/autodl-tmp/work/开发源码/logs/panel-224.log

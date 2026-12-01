@@ -1,0 +1,2 @@
+put _agent\sig_remote.py /root/autodl-tmp/work/sig_remote.py
+run cd /root/autodl-tmp/work && /root/autodl-tmp/work/venv/bin/python sig_remote.py 2>&1 | tail -25

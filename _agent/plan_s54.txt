@@ -1,0 +1,2 @@
+put _agent\final_check.sh /root/autodl-tmp/work/final_check.sh
+runfile _agent\final_check.sh

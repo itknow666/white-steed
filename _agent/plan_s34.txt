@@ -1,0 +1,1 @@
+run cat /root/autodl-tmp/work/开发源码/runs/v11-dual-s43/summary.json; echo ---; tail -1 /root/autodl-tmp/work/开发源码/runs/v11-dual-s44/history.jsonl; echo ---; ls -la /root/autodl-tmp/work/pkg_v4

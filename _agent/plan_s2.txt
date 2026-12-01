@@ -1,0 +1,2 @@
+put _agent\status2.sh /root/autodl-tmp/work/status2.sh
+runfile _agent\status2.sh

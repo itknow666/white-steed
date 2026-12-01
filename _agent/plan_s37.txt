@@ -1,0 +1,2 @@
+put _agent\manifest.sh /root/autodl-tmp/work/manifest.sh
+runfile _agent\manifest.sh

@@ -1,0 +1,2 @@
+put _agent\queue.sh /root/autodl-tmp/work/queue.sh
+runfile _agent\status.sh

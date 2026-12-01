@@ -1,0 +1,2 @@
+put _agent\count_nobox.sh /root/autodl-tmp/work/count_nobox.sh
+runfile _agent\count_nobox.sh

@@ -1,0 +1,2 @@
+put _agent\下一轮执行清单.md /root/autodl-tmp/work/下一轮执行清单.md
+run date '+%H:%M'; pgrep -af 'train_|verify_' | cut -c1-40 || echo '(无进程)'; nvidia-smi --query-gpu=memory.used --format=csv,noheader; cd /root/autodl-tmp/work/pkg_v4 && sha256sum -c SHA256SUMS.txt 2>&1 | tail -3

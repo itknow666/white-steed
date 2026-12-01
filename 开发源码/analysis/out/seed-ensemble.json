@@ -1,0 +1,56 @@
+[
+  {
+    "variant": "seed42",
+    "accuracy": 70.60085836909872,
+    "macro_f1": 66.53831320857844
+  },
+  {
+    "variant": "seed43",
+    "accuracy": 71.88841201716738,
+    "macro_f1": 68.3913397466018
+  },
+  {
+    "variant": "seed44",
+    "accuracy": 71.45922746781116,
+    "macro_f1": 67.69585960365744
+  },
+  {
+    "variant": "prob_mean",
+    "accuracy": 72.74678111587983,
+    "macro_f1": 69.51986888923831
+  },
+  {
+    "variant": "seed42_fusion",
+    "accuracy": 71.88841201716738,
+    "macro_f1": 68.3295762194897
+  },
+  {
+    "variant": "seed43_fusion",
+    "accuracy": 72.53218884120172,
+    "macro_f1": 69.26373734092708
+  },
+  {
+    "variant": "seed44_fusion",
+    "accuracy": 71.45922746781116,
+    "macro_f1": 67.09213939217557
+  },
+  {
+    "variant": "prob_mean_fusion",
+    "accuracy": 73.8197424892704,
+    "macro_f1": 71.31288251410348
+  },
+  {
+    "variant": "prob_mean_vs_seed42",
+    "delta_acc": 1.9313304721030136,
+    "ci95": [
+      0.0,
+      3.862660944206013
+    ],
+    "mcnemar": [
+      16,
+      7,
+      0.0931396484375
+    ],
+    "significant": false
+  }
+]

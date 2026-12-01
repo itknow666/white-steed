@@ -1,0 +1,3 @@
+put 运行代码\inference.py /root/autodl-tmp/work/运行代码/inference.py
+put _agent\status5.sh /root/autodl-tmp/work/status5.sh
+runfile _agent\status5.sh

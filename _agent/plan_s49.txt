@@ -1,0 +1,4 @@
+put _agent\fix_provenance.py /root/autodl-tmp/work/fix_provenance.py
+run cd /root/autodl-tmp/work && /root/autodl-tmp/work/venv/bin/python fix_provenance.py 2>&1 | tail -20
+run cd /root/autodl-tmp/work/pkg_v4 && sha256sum config.json > SHA256SUMS.txt && sha256sum model.pt inference.py >> SHA256SUMS.txt && cat SHA256SUMS.txt
+run tail -1 /root/autodl-tmp/work/开发源码/runs/v11-dual-s45/history.jsonl; date '+%H:%M'

@@ -1,0 +1,2 @@
+put _agent\kill1.sh /root/autodl-tmp/work/kill1.sh
+runfile _agent\kill1.sh

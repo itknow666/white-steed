@@ -1,0 +1,2 @@
+put _agent\pivot_dual.sh /root/autodl-tmp/work/pivot_dual.sh
+runfile _agent\pivot_dual.sh

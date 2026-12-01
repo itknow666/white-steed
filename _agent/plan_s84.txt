@@ -1,0 +1,3 @@
+put 实验记录.md /root/autodl-tmp/work/实验记录.md
+put deliverables/v4/报告素材.md /root/autodl-tmp/work/pkg_v4/报告素材.md
+run date '+%H:%M'; nvidia-smi --query-gpu=memory.used --format=csv,noheader

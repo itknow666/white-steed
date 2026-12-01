@@ -1,0 +1,2 @@
+put _agent\more_dual.sh /root/autodl-tmp/work/more_dual.sh
+runfile _agent\more_dual.sh

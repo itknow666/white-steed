@@ -1,0 +1,4 @@
+put _agent\make_upper_cache.py /tmp/make_upper_cache.py
+put _agent\queue2.sh /tmp/queue2.sh
+put _agent\step5.sh /root/autodl-tmp/work/step5.sh
+runfile _agent\step5.sh

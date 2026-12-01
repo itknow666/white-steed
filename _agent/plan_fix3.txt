@@ -1,0 +1,3 @@
+put 运行代码\yolo11n.pt /root/autodl-tmp/work/开发源码/运行代码/yolo11n.pt
+put _agent\fix2.sh /root/autodl-tmp/work/fix2.sh
+runfile _agent\fix2.sh

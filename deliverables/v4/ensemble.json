@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "index": 0,
+      "name": "d43",
+      "weights": "/root/autodl-tmp/work/开发源码/runs/v11-dual-s43/best_ema.pt",
+      "kind": "dual",
+      "architecture": "videomae2_s_dual",
+      "size": 224,
+      "parameters": 22402608,
+      "weight": 0.8
+    },
+    {
+      "index": 1,
+      "name": "v7s44",
+      "weights": "/root/autodl-tmp/work/seeds/seed-44/best_ema.pt",
+      "kind": "global",
+      "architecture": "videomae2_s",
+      "size": 192,
+      "parameters": 22091952,
+      "weight": 0.1
+    },
+    {
+      "index": 2,
+      "name": "v10s44",
+      "weights": "/root/autodl-tmp/work/开发源码/runs/v10-seed44/best_ema.pt",
+      "kind": "global",
+      "architecture": "videomae2_s",
+      "size": 224,
+      "parameters": 22091952,
+      "weight": 0.1
+    }
+  ],
+  "detector_parameters": 2624080,
+  "total_parameters_with_detector": 69210592
+}

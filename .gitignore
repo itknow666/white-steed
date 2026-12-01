@@ -1,0 +1,26 @@
+# === 凭据（绝对不能入库）===
+_agent/.remote_secret.json
+
+# === 数据、缓存、权重、打包文件：体积大，不入库 ===
+开发源码/data/
+开发源码/.venv/
+开发源码/cache/
+开发源码/runs/
+开发源码/weights/
+开发源码/environment/
+runs/
+.ssh-tools/
+**/*.pt
+**/*.tar
+**/*.zip
+**/*.tgz
+**/__pycache__/
+*.pyc
+*.partial
+
+# === 交付物：只保留配置、复核与说明，权重排除 ===
+deliverables/v1/
+deliverables/v2/
+deliverables/v3/
+deliverables/ablation-*/
+deliverables/v4/model.pt

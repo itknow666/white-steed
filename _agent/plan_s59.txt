@@ -1,0 +1,3 @@
+put _agent\下一轮执行清单.md /root/autodl-tmp/work/下一轮执行清单.md
+put 开发源码\run_dual40.sh /root/autodl-tmp/work/开发源码/run_dual40.sh
+run chmod +x /root/autodl-tmp/work/开发源码/run_dual40.sh; ls -la /root/autodl-tmp/work/下一轮执行清单.md /root/autodl-tmp/work/开发源码/run_dual40.sh; bash -n /root/autodl-tmp/work/开发源码/run_dual40.sh && echo "脚本语法 ok"; date '+%H:%M'

@@ -1,0 +1,2 @@
+put _agent\resig.sh /root/autodl-tmp/work/resig.sh
+runfile _agent\resig.sh

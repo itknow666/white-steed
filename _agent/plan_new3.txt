@@ -1,0 +1,2 @@
+put 开发源码\run_all_next.sh /root/autodl-tmp/work/开发源码/run_all_next.sh
+run cd /root/autodl-tmp/work/开发源码 && nohup bash run_all_next.sh > logs/all-next.log 2>&1 & sleep 50; tail -25 /root/autodl-tmp/work/开发源码/logs/all-next.log; echo ---; nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader

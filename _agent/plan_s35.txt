@@ -1,0 +1,1 @@
+run tail -1 /root/autodl-tmp/work/开发源码/runs/v11-dual-s44/history.jsonl; ls -la /root/autodl-tmp/work/开发源码/runs/v11-dual-s44/summary.json 2>/dev/null; tail -1 /root/autodl-tmp/work/开发源码/runs/v192-seed45/history.jsonl

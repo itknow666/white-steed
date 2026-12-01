@@ -1,0 +1,3 @@
+put _agent\pack_final.py /root/autodl-tmp/work/pack_final.py
+run cd /root/autodl-tmp/work && /root/autodl-tmp/work/venv/bin/python pack_final.py --out /root/autodl-tmp/work/pkg_v4 --member d43=/root/autodl-tmp/work/开发源码/runs/v11-dual-s43/best_ema.pt:224:dual:0.8 --member v7s44=/root/autodl-tmp/work/seeds/seed-44/best_ema.pt:192:global:0.1 --member v10s44=/root/autodl-tmp/work/开发源码/runs/v10-seed44/best_ema.pt:224:global:0.1 --source "双视角 v11-dual-s43 0.8 + v7s44 0.1 + v10s44 0.1" --note "验证集 75.11%（加权搜索），端到端复核中" 2>&1 | tail -6
+run cd /root/autodl-tmp/work && /root/autodl-tmp/work/venv/bin/python verify_deliverable.py --package /root/autodl-tmp/work/pkg_v4 --json-out /root/autodl-tmp/work/pkg_v4/verify.json 2>&1 | grep -E 'accuracy|macro_f1|correct|parameters|latency' 

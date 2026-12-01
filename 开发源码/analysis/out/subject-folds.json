@@ -1,0 +1,74 @@
+{
+  "kind": "subject_group_kfold",
+  "folds": 4,
+  "seed_note": "贪心均衡分配，不依赖随机数，可复现",
+  "subject_to_fold": {
+    "user6": 0,
+    "user22": 1,
+    "user9": 2,
+    "user18": 3,
+    "user2": 3,
+    "user17": 2,
+    "user8": 1,
+    "user3": 0,
+    "user20": 3,
+    "user24": 2,
+    "user4": 1,
+    "user21": 0
+  },
+  "fold_summary": [
+    {
+      "fold": 0,
+      "subjects": [
+        "user21",
+        "user3",
+        "user6"
+      ],
+      "n_samples": 495,
+      "n_classes": 37,
+      "classes_with_one_sample": []
+    },
+    {
+      "fold": 1,
+      "subjects": [
+        "user22",
+        "user4",
+        "user8"
+      ],
+      "n_samples": 490,
+      "n_classes": 37,
+      "classes_with_one_sample": []
+    },
+    {
+      "fold": 2,
+      "subjects": [
+        "user17",
+        "user24",
+        "user9"
+      ],
+      "n_samples": 506,
+      "n_classes": 39,
+      "classes_with_one_sample": []
+    },
+    {
+      "fold": 3,
+      "subjects": [
+        "user18",
+        "user2",
+        "user20"
+      ],
+      "n_samples": 504,
+      "n_classes": 37,
+      "classes_with_one_sample": []
+    }
+  ],
+  "validation_subjects": [
+    "user1",
+    "user16",
+    "user23"
+  ],
+  "train_validation_overlap": [],
+  "fragile_classes_single_fold": [
+    25
+  ]
+}

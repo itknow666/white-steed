@@ -1,0 +1,1 @@
+run date '+%H:%M'; uptime | cut -c1-30

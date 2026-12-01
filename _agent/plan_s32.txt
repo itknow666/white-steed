@@ -1,0 +1,4 @@
+put _agent\weighted_select.py /root/autodl-tmp/work/weighted_select.py
+run cd /root/autodl-tmp/work && /root/autodl-tmp/work/venv/bin/python pack_final.py --out /root/autodl-tmp/work/pkg_d43 --member d43=/root/autodl-tmp/work/开发源码/runs/v11-dual-s43/best_ema.pt:224:dual --source "双视角模型 v11-dual-s43" --note "单模型 74.2% 量级，先锁定" 2>&1 | tail -4
+run cd /root/autodl-tmp/work && /root/autodl-tmp/work/venv/bin/python verify_deliverable.py --package /root/autodl-tmp/work/pkg_d43 --json-out /root/autodl-tmp/work/pkg_d43/verify.json 2>&1 | tail -20
+run cd /root/autodl-tmp/work/开发源码 && /root/autodl-tmp/work/venv/bin/python /root/autodl-tmp/work/weighted_select.py panel d43,d42,upper42,v7s43,v7s44,v9base,v10s44 2>&1 | tail -15

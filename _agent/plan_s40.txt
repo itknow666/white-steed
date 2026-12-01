@@ -1,0 +1,3 @@
+put _agent\verify_deliverable.py /root/autodl-tmp/work/verify_deliverable.py
+run cd /root/autodl-tmp/work && /root/autodl-tmp/work/venv/bin/python pack_final.py --out /root/autodl-tmp/work/pkg_regress --member a=/root/autodl-tmp/work/seeds/seed-43/best_ema.pt:192:global:0.5 --member b=/root/autodl-tmp/work/开发源码/runs/v10-seed44/best_ema.pt:224:global:0.5 --note "回归测试：两档 size 的纯全局ensemble" 2>&1 | tail -3
+run cd /root/autodl-tmp/work && /root/autodl-tmp/work/venv/bin/python verify_deliverable.py --package /root/autodl-tmp/work/pkg_regress --limit 12 2>&1 | grep -E 'accuracy|parameters|latency_ms_p50'

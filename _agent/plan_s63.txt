@@ -1,0 +1,2 @@
+put _agent\下一轮执行清单.md /root/autodl-tmp/work/下一轮执行清单.md
+run date '+%H:%M'; ls -la /root/autodl-tmp/work/开发源码/baseline/training/train_contrastive.py; cd /root/autodl-tmp/work/pkg_v4 && sha256sum -c SHA256SUMS.txt 2>&1 | tail -2; nvidia-smi --query-gpu=memory.used --format=csv,noheader

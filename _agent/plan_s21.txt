@@ -1,0 +1,2 @@
+runfile _agent\sync_code.sh
+run cd /root/autodl-tmp/work/开发源码 && ls runs/v11-dual-s42/ && tail -2 logs/v11-dual-s42.log

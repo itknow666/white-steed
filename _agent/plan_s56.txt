@@ -1,0 +1,2 @@
+put _agent\try_v6.sh /root/autodl-tmp/work/try_v6.sh
+runfile _agent\try_v6.sh

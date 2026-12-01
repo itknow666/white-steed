@@ -1,0 +1,1 @@
+run cd /root/autodl-tmp/work/开发源码 && tar -czf /tmp/panel.tgz panel/*.npz panel/report.json 2>/dev/null; ls -la /tmp/panel.tgz; date '+%H:%M'

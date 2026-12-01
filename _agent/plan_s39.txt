@@ -1,0 +1,2 @@
+put 运行代码\soup-validation.csv /root/autodl-tmp/work/soup-validation.csv
+run cd /root/autodl-tmp/work && sed -i "s#/运行代码/soup-validation.csv#/soup-validation.csv#" sig_remote.py && /root/autodl-tmp/work/venv/bin/python sig_remote.py 2>&1 | tail -25

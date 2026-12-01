@@ -1,0 +1,2 @@
+put _agent\diag_new.sh /root/autodl-tmp/work/diag_new.sh
+runfile _agent\diag_new.sh

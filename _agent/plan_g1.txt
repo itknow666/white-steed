@@ -1,0 +1,2 @@
+put _agent\start_supcon.sh /root/autodl-tmp/work/start_supcon.sh
+runfile _agent\start_supcon.sh

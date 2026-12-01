@@ -1,0 +1,42 @@
+{
+    "num_classes":  40,
+    "input_version":  2,
+    "channels":  4,
+    "depth_mode":  "color",
+    "frames":  16,
+    "size":  192,
+    "weights_file":  "model.pt",
+    "weights_format":  "pytorch",
+    "person_crop":  true,
+    "flip_tta":  false,
+    "amp":  true,
+    "channels_last_3d":  true,
+    "crop_scale":  1.4,
+    "architecture":  "ensemble",
+    "ir_contrast":  false,
+    "components":  [
+                       {
+                           "architecture":  "videomae2_s",
+                           "frames":  16,
+                           "size":  192,
+                           "crop_scale":  1.4,
+                           "flip_tta":  false,
+                           "weight":  0.75
+                       },
+                       {
+                           "architecture":  "r34",
+                           "frames":  16,
+                           "size":  128,
+                           "crop_scale":  1.4,
+                           "flip_tta":  false,
+                           "weight":  0.25
+                       }
+                   ],
+    "detector_file":  "yolo11n.pt",
+    "provenance":  {
+                       "source":  "white-steed 观行知意实验记录/runs/fusion-videomae2-r34-v7-20261114/config.json",
+                       "selection":  "validation only, fixed grid .25/.5/.75 for the VideoMAE weight",
+                       "reported":  "71.89% accuracy / 68.33% macro F1 on the 466-sample public validation split",
+                       "note":  "model-v7.pt 的两个分量顺序为 [videomae2_s, r34]；旧的 model.pt 是 [r34, swin3dt]，两者不能混用"
+                   }
+}

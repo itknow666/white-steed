@@ -1,0 +1,4 @@
+put _agent\pack_final.py /root/autodl-tmp/work/pack_final.py
+put _agent\start_upper_only.sh /root/autodl-tmp/work/start_upper_only.sh
+runfile _agent\start_upper_only.sh
+run cd /root/autodl-tmp/work/开发源码 && tail -4 logs/panel-224.log 2>/dev/null; tail -2 logs/queue2.log

@@ -1,0 +1,4 @@
+put _agent\eval_panel2.py /root/autodl-tmp/work/eval_panel2.py
+put _agent\eval_192.sh /root/autodl-tmp/work/eval_192.sh
+run cd /root/autodl-tmp/work/开发源码 && nohup setsid bash /root/autodl-tmp/work/eval_192.sh > logs/eval192.log 2>&1 & sleep 2; echo started
+runfile _agent\status5.sh

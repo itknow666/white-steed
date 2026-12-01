@@ -1,0 +1,2 @@
+put deliverables\v4\报告素材.md /root/autodl-tmp/work/pkg_v4/报告素材.md
+run date '+%H:%M'; ls /root/autodl-tmp/work/pkg_v4/*.md; nvidia-smi --query-gpu=memory.used --format=csv,noheader

@@ -1,0 +1,2 @@
+put _agent\last_dual.sh /root/autodl-tmp/work/last_dual.sh
+runfile _agent\last_dual.sh

@@ -1,0 +1,1 @@
+run tail -2 /root/autodl-tmp/work/开发源码/runs/v11-dual-s45/history.jsonl; date '+%H:%M'; nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader

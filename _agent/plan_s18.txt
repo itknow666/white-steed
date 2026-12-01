@@ -1,0 +1,2 @@
+runfile _agent\status5.sh
+run cd /root/autodl-tmp/work/开发源码 && tail -3 logs/v11-dual-s42.log; tail -2 logs/queue2.log; tail -2 logs/eval192.log

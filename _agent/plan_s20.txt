@@ -1,0 +1,5 @@
+put 运行代码\inference.py /root/autodl-tmp/work/运行代码/inference.py
+put 运行代码\videomae_dual.py /tmp/videomae_dual.py
+put _agent\pack_final.py /root/autodl-tmp/work/pack_final.py
+put _agent\sync_code.sh /root/autodl-tmp/work/sync_code.sh
+runfile _agent\sync_code.sh

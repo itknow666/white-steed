@@ -1,0 +1,2 @@
+put _agent\stat_new.sh /root/autodl-tmp/work/stat_new.sh
+runfile _agent\stat_new.sh

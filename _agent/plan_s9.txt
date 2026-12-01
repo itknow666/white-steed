@@ -1,0 +1,1 @@
+run cd /root/autodl-tmp/work/开发源码 && cat logs/select.log 2>/dev/null | head -40; echo ---; tail -6 logs/panel_queue.log; ls panel

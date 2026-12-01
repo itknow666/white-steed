@@ -1,0 +1,2 @@
+put _agent\try_v5.sh /root/autodl-tmp/work/try_v5.sh
+run sleep 540; cat /root/autodl-tmp/work/开发源码/runs/v11-dual-s45/summary.json 2>/dev/null; tail -1 /root/autodl-tmp/work/开发源码/runs/v11-dual-s45/history.jsonl; date '+%H:%M'

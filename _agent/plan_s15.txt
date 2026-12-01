@@ -1,0 +1,2 @@
+put _agent\report1.sh /root/autodl-tmp/work/report1.sh
+runfile _agent\report1.sh

@@ -1,0 +1,1 @@
+run cd /root/autodl-tmp/work/开发源码 && for n in v11-dual-40ep p1-supcon p1-ce; do printf '%-16s ' ; tail -1 runs//history.jsonl 2>/dev/null || echo '(第一轮中)'; done; nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader; date '+%H:%M'

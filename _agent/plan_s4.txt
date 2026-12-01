@@ -1,0 +1,4 @@
+put _agent\verify_deliverable.py /root/autodl-tmp/work/verify_deliverable.py
+put 运行代码\make_ensemble_weights.py /root/autodl-tmp/work/运行代码/make_ensemble_weights.py
+put _agent\status4.sh /root/autodl-tmp/work/status4.sh
+runfile _agent\status4.sh

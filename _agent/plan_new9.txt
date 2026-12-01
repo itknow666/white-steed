@@ -1,0 +1,1 @@
+runfile _agent\stat_new.sh; run cd /root/autodl-tmp/work/开发源码 && tail -3 runs/p1-ce/history.jsonl 2>/dev/null; tail -2 runs/v11-dual-40ep/history.jsonl

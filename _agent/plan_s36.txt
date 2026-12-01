@@ -1,0 +1,2 @@
+put _agent\finalize.sh /root/autodl-tmp/work/finalize.sh
+runfile _agent\finalize.sh

@@ -1,0 +1,2 @@
+put _agent\watch40.sh /root/autodl-tmp/work/watch40.sh
+runfile _agent\watch40.sh

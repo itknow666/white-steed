@@ -1,0 +1,2 @@
+put _agent\apply_fallback.sh /root/autodl-tmp/work/apply_fallback.sh
+runfile _agent\apply_fallback.sh

@@ -1,0 +1,12 @@
+put 运行代码\inference.py /root/autodl-tmp/work/运行代码/inference.py
+run cd /root/autodl-tmp/work && /root/autodl-tmp/work/venv/bin/python - <<'EOF'
+import json, pathlib
+p = pathlib.Path('/root/autodl-tmp/work/pkg_v4/config.json')
+c = json.loads(p.read_text(encoding='utf-8'))
+c['crop_fallback'] = 'ir'
+p.write_text(json.dumps(c, indent=4, ensure_ascii=False), encoding='utf-8')
+print('crop_fallback =', c['crop_fallback'])
+EOF
+run cp /root/autodl-tmp/work/运行代码/inference.py /root/autodl-tmp/work/pkg_v4/inference.py
+run cd /root/autodl-tmp/work && /root/autodl-tmp/work/venv/bin/python verify_deliverable.py --package /root/autodl-tmp/work/pkg_v4 --json-out /root/autodl-tmp/work/pkg_v4/verify.json 2>&1 | grep -E 'accuracy|macro_f1|correct|parameters|latency_ms_p50'
+run tail -1 /root/autodl-tmp/work/开发源码/runs/v11-dual-s45/history.jsonl; date '+%H:%M'

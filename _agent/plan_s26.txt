@@ -1,0 +1,4 @@
+put 运行代码\inference.py /root/autodl-tmp/work/运行代码/inference.py
+put _agent\pack_final.py /root/autodl-tmp/work/pack_final.py
+run cd /root/autodl-tmp/work && /root/autodl-tmp/work/venv/bin/python pack_final.py --out /root/autodl-tmp/work/pkg_test --member d42=/root/autodl-tmp/work/开发源码/runs/v11-dual-s42/best_ema.pt:224:dual --note "双视角单模型冒烟包" 2>&1 | tail -4
+run cd /root/autodl-tmp/work && /root/autodl-tmp/work/venv/bin/python verify_deliverable.py --package /root/autodl-tmp/work/pkg_test --limit 20 2>&1 | tail -22

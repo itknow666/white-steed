@@ -1,0 +1,60 @@
+{
+    "num_classes": 40,
+    "input_version": 2,
+    "channels": 4,
+    "depth_mode": "color",
+    "frames": 16,
+    "size": 224,
+    "weights_file": "model.pt",
+    "weights_format": "pytorch",
+    "person_crop": true,
+    "flip_tta": false,
+    "amp": true,
+    "channels_last_3d": true,
+    "crop_scale": 1.4,
+    "architecture": "ensemble",
+    "ir_contrast": false,
+    "components": [
+        {
+            "architecture": "videomae2_s_dual",
+            "frames": 16,
+            "size": 224,
+            "crop_scale": 1.4,
+            "flip_tta": false,
+            "weight": 0.8
+        },
+        {
+            "architecture": "videomae2_s",
+            "frames": 16,
+            "size": 192,
+            "crop_scale": 1.4,
+            "flip_tta": false,
+            "weight": 0.1
+        },
+        {
+            "architecture": "videomae2_s",
+            "frames": 16,
+            "size": 224,
+            "crop_scale": 1.4,
+            "flip_tta": false,
+            "weight": 0.1
+        }
+    ],
+    "detector_file": "yolo11n.pt",
+    "provenance": {
+        "source": "双视角 v11-dual-s43（0.8）+ v7-seed44 192（0.1）+ v10-seed44 224（0.1）",
+        "members": [
+            "v11-dual-s43",
+            "v7-seed44",
+            "v10-seed44"
+        ],
+        "weights": [
+            0.8,
+            0.1,
+            0.1
+        ],
+        "note": "原始图像端到端 75.54%（352/466），macro F1 71.34；参数量 69,210,568；已启用 IR 亮度兜底裁剪（仅作用于 YOLO 检测不到人的样本）",
+        "total_parameters_with_detector": 69210592
+    },
+    "crop_fallback": "ir"
+}

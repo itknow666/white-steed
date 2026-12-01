@@ -1,0 +1,2 @@
+put _agent\fix1.sh /root/autodl-tmp/work/fix1.sh
+runfile _agent\fix1.sh

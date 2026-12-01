@@ -1,0 +1,2 @@
+put _agent\probe_new.sh /root/autodl-tmp/probe_new.sh
+runfile _agent\probe_new.sh

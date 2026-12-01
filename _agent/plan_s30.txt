@@ -1,0 +1,1 @@
+run cd /root/autodl-tmp/work/开发源码 && tail -6 logs/panel-dual.log; /root/autodl-tmp/work/venv/bin/python /root/autodl-tmp/work/select_ensemble.py panel 2>&1 | tail -25

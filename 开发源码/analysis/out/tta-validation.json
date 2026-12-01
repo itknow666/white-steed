@@ -1,0 +1,67 @@
+{
+  "samples": 466,
+  "config": "config.json",
+  "prep_ms_p50": 28.81880197674036,
+  "variants": [
+    {
+      "variant": "base",
+      "accuracy": 71.88841201716738,
+      "macro_f1": 68.3295762194897,
+      "forward_ms_p50": 129.6748360618949,
+      "forward_ms_p95": 139.54990869387984,
+      "forwards_per_sample": 1,
+      "delta_accuracy": 0.0,
+      "latency_ratio": 1.0
+    },
+    {
+      "variant": "temp3",
+      "accuracy": 69.09871244635193,
+      "macro_f1": 64.40857230589694,
+      "forward_ms_p50": 387.2301457449794,
+      "forward_ms_p95": 415.91969644650817,
+      "forwards_per_sample": 3,
+      "delta_accuracy": -2.7896995708154577,
+      "latency_ratio": 2.9861626010473703
+    },
+    {
+      "variant": "multi2",
+      "accuracy": 66.09442060085837,
+      "macro_f1": 61.168711569032375,
+      "forward_ms_p50": 258.1150494515896,
+      "forward_ms_p95": 278.23470812290907,
+      "forwards_per_sample": 2,
+      "delta_accuracy": -5.793991416309012,
+      "latency_ratio": 1.9904790882356627
+    },
+    {
+      "variant": "flip2",
+      "accuracy": 70.81545064377683,
+      "macro_f1": 65.59667061998185,
+      "forward_ms_p50": 133.13439674675465,
+      "forward_ms_p95": 142.5225893035531,
+      "forwards_per_sample": 2,
+      "delta_accuracy": -1.0729613733905552,
+      "latency_ratio": 1.0266787357510787
+    },
+    {
+      "variant": "temp3_flip",
+      "accuracy": 70.17167381974248,
+      "macro_f1": 65.35151342519299,
+      "forward_ms_p50": 397.5747087970376,
+      "forward_ms_p95": 425.9505425579846,
+      "forwards_per_sample": 6,
+      "delta_accuracy": -1.7167381974249025,
+      "latency_ratio": 3.0659356963233164
+    },
+    {
+      "variant": "multi2_flip",
+      "accuracy": 66.52360515021459,
+      "macro_f1": 60.470703983738126,
+      "forward_ms_p50": 264.9960294365883,
+      "forward_ms_p95": 284.5022571273148,
+      "forwards_per_sample": 4,
+      "delta_accuracy": -5.36480686695279,
+      "latency_ratio": 2.043542428772406
+    }
+  ]
+}

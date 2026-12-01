@@ -1,0 +1,1 @@
+run date '+%H:%M'; uptime; nvidia-smi --query-gpu=name --format=csv,noheader; ls /root/autodl-tmp/work/pkg_v4 | wc -l

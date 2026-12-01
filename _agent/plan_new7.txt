@@ -1,0 +1,4 @@
+put 开发源码\baseline\training\train_dual.py /tmp/train_dual.py
+put 开发源码\baseline\training\train_contrastive.py /tmp/train_contrastive.py
+put _agent\restart_solo.sh /root/autodl-tmp/work/restart_solo.sh
+runfile _agent\restart_solo.sh

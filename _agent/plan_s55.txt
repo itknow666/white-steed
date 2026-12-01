@@ -1,0 +1,3 @@
+put 开发源码\baseline\training\train_dual.py /tmp/train_dual.py
+put _agent\ft_dual.sh /root/autodl-tmp/work/ft_dual.sh
+runfile _agent\ft_dual.sh

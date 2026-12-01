@@ -1,0 +1,2 @@
+put _agent\env_check.sh /root/autodl-tmp/work/env_check.sh
+runfile _agent\env_check.sh

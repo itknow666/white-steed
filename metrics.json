@@ -1,0 +1,39 @@
+{
+  "run": "E:\\SNN\\wujie-action\\runs\\fusion-control16-v4-20261027",
+  "metrics": {
+    "accuracy": 68.24034334763948,
+    "macro_f1": 63.037892305203215
+  },
+  "parameters": 94023082,
+  "architecture": "ensemble",
+  "components": [
+    {
+      "architecture": "r34",
+      "frames": 16,
+      "size": 128,
+      "crop_scale": 1.4,
+      "flip_tta": false,
+      "weight": 0.5
+    },
+    {
+      "architecture": "swin3dt",
+      "frames": 16,
+      "size": 192,
+      "crop_scale": 1.4,
+      "flip_tta": false,
+      "weight": 0.5
+    }
+  ],
+  "flip_tta": false,
+  "person_crop": true,
+  "frames": 16,
+  "latency_ms": 302.195973118319,
+  "weights_sha256": "cac267050000180cc2af936c7ae7c17c0c319569bdcfae013a5be72b1cf69b10",
+  "code_sha256": "5986db4a15d19be07eec4303442c84a48e8a0d2f962a6cb2e46db7d8c25331ea",
+  "report_file": "runs/fusion-control16-v4-20261027/validation-single-report.html",
+  "files": 34,
+  "code_bytes": 5103866,
+  "unpacked_bytes": 5804854,
+  "formal_submission_ready": false,
+  "linux_verified": false
+}

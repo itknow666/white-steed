@@ -1,0 +1,2 @@
+put _agent\final2.sh /root/autodl-tmp/work/final2.sh
+runfile _agent\final2.sh

@@ -1,0 +1,2 @@
+put _agent\final_latency.sh /root/autodl-tmp/work/final_latency.sh
+runfile _agent\final_latency.sh

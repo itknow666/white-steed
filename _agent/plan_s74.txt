@@ -1,0 +1,2 @@
+put 开发源码\run_all_next.sh /root/autodl-tmp/work/开发源码/run_all_next.sh
+run bash -n /root/autodl-tmp/work/开发源码/run_all_next.sh && echo 'syntax ok'; grep -n '清理未完成' /root/autodl-tmp/work/开发源码/run_all_next.sh; date '+%H:%M'
