@@ -1,0 +1,13 @@
+{
+  "accuracy": 75.53648068669528,
+  "macro_f1": 71.34145228776981,
+  "correct": 352,
+  "total": 466,
+  "parameters": 69210568,
+  "model_pt_sha256": "64dd593872014d7fb8edc650846d004727e5d2e73fe28b441486e46d9e8af6f6",
+  "model_pt_bytes": 266466171,
+  "measured_on": "2026-12-01, RTX PRO 6000 Blackwell / RTX 4080, 466 validation clips",
+  "latency_ms_p50_idle": 306.1,
+  "latency_ms_p50_this_run_under_load": 604.5,
+  "note": "306 ms 为空载实测；verify.json 里那次的 604 ms 是在 3 个训练任务同时跑时测的"
+}

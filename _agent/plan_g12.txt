@@ -1,0 +1,2 @@
+put 开发源码\run_frames32.sh /root/autodl-tmp/work/开发源码/run_frames32.sh
+run bash -n /root/autodl-tmp/work/开发源码/run_frames32.sh && echo 'syntax ok'; grep -n 'CACHE/manifest' /root/autodl-tmp/work/开发源码/run_frames32.sh; date '+%H:%M'

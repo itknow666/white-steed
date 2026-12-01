@@ -1,0 +1,2 @@
+put _agent\free_disk.sh /root/autodl-tmp/work/free_disk.sh
+runfile _agent\free_disk.sh

@@ -24,3 +24,6 @@ deliverables/v2/
 deliverables/v3/
 deliverables/ablation-*/
 deliverables/v4/model.pt
+
+# 最小复现包需要把检测器一起带上（5.3 MB）
+!minimal-repro/package/yolo11n.pt

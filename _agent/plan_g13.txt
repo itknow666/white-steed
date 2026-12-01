@@ -1,0 +1,1 @@
+run date '+%H:%M'; df -h /root/autodl-tmp | tail -1
