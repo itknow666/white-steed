@@ -1,0 +1,10 @@
+{
+  "baseline": 75.10729613733905,
+  "gate_pass_takes": 34,
+  "gate_total_takes": 45,
+  "gate_coverage_clips": 378,
+  "results": {
+    "gate + mean + soft-distinct": 78.75536480686695,
+    "gate + mean": 77.46781115879828
+  }
+}

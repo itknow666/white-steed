@@ -1,0 +1,13 @@
+{
+  "gate": {
+    "gap_seconds": 180.0,
+    "takes": 51,
+    "gate_passed": 20,
+    "coverage_clips": 216
+  },
+  "baseline": 75.10729613733905,
+  "results": {
+    "clock + mean": 60.51502145922747,
+    "clock + mean + soft-distinct": 59.01287553648069
+  }
+}

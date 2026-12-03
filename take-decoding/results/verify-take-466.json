@@ -1,0 +1,60 @@
+{
+  "parameters": 69210568,
+  "baseline_acc": 75.32188841201717,
+  "baseline_correct": 351,
+  "total": 466,
+  "latency_ms_p50": 1906.9490432739258,
+  "latency_ms_mean": 3761.9448598362346,
+  "clock": {
+    "acc": 75.32188841201717,
+    "correct": 351,
+    "fixed": 18,
+    "broke": 18,
+    "mcnemar_p": 1.0,
+    "groups": 112,
+    "per_subject": {
+      "user1": 70.47,
+      "user16": 83.33,
+      "user23": 69.47
+    }
+  },
+  "clock+distinct": {
+    "acc": 67.16738197424893,
+    "correct": 313,
+    "fixed": 25,
+    "broke": 63,
+    "mcnemar_p": 6.270382771223793e-05,
+    "groups": 112,
+    "per_subject": {
+      "user1": 60.4,
+      "user16": 75.27,
+      "user23": 63.36
+    }
+  },
+  "exact": {
+    "acc": 78.11158798283262,
+    "correct": 364,
+    "fixed": 28,
+    "broke": 15,
+    "mcnemar_p": 0.0659940344557981,
+    "groups": 150,
+    "per_subject": {
+      "user1": 72.48,
+      "user16": 85.48,
+      "user23": 74.05
+    }
+  },
+  "exact+distinct": {
+    "acc": 79.6137339055794,
+    "correct": 371,
+    "fixed": 37,
+    "broke": 17,
+    "mcnemar_p": 0.009073340339587174,
+    "groups": 150,
+    "per_subject": {
+      "user1": 72.48,
+      "user16": 88.71,
+      "user23": 74.81
+    }
+  }
+}
