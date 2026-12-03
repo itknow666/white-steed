@@ -20,5 +20,5 @@
     {"architecture": "videomae2_s", "frames": 16, "size": 224, "crop_scale": 1.4, "flip_tta": false, "weight": 1.0}
   ],
   "detector_file": "yolo11n.pt",
-  "class_offsets": {"25": 1.0, "24": -0.75, "26": 0.5, "35": 1.25, "19": -2.0, "18": -1.5}
+  "class_offsets": {"25": 1.25, "35": 1.40}
 }
