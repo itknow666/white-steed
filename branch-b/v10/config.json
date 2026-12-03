@@ -1,0 +1,24 @@
+{
+  "num_classes": 40,
+  "input_version": 2,
+  "channels": 4,
+  "depth_mode": "color",
+  "frames": 16,
+  "size": 224,
+  "weights_file": "v8m3.pt",
+  "weights_format": "pytorch",
+  "person_crop": true,
+  "flip_tta": false,
+  "amp": true,
+  "channels_last_3d": false,
+  "crop_scale": 1.4,
+  "architecture": "ensemble",
+  "ir_contrast": false,
+  "components": [
+    {"architecture": "videomae2_s", "frames": 16, "size": 224, "crop_scale": 1.4, "flip_tta": false, "weight": 1.0},
+    {"architecture": "videomae2_s", "frames": 16, "size": 224, "crop_scale": 1.4, "flip_tta": false, "weight": 1.0},
+    {"architecture": "videomae2_s", "frames": 16, "size": 224, "crop_scale": 1.4, "flip_tta": false, "weight": 1.0}
+  ],
+  "detector_file": "yolo11n.pt",
+  "class_offsets": {"25": 1.0, "24": -0.75, "26": 0.5, "35": 1.25, "19": -2.0, "18": -1.5}
+}
