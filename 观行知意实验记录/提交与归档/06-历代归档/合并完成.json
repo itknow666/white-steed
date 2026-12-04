@@ -1,0 +1,17 @@
+{
+  "verified_files": 16662,
+  "archive_members": {
+    "观行知意_历代思路与实验记录_第1卷.zip": 7581,
+    "观行知意_历代思路与实验记录_第2卷.zip": 8608,
+    "V15_训练源码配置与复验记录.zip": 405,
+    "V15_submission_code.zip": 63
+  },
+  "standalone_files": [
+    "V15_技术报告.pdf",
+    "V15_作品自述.md",
+    "validation.csv",
+    "itknow的观行知意碎碎念.md",
+    "归档索引.md"
+  ],
+  "status": "complete"
+}

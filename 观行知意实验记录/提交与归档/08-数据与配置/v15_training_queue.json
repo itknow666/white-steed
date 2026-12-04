@@ -1,0 +1,287 @@
+{
+  "version": "v15",
+  "created_at": "2026-12-02T09:20:00+08:00",
+  "champion_floor": {
+    "package": "submission/v14-dualview-champion-20261202",
+    "val_acc": 75.54,
+    "val_macro_f1": 73.03,
+    "l4_ms": 55.11,
+    "s_proj_l4": 97.3027,
+    "params": 91567844
+  },
+  "decisions": {
+    "hand_roi_mode": "yolo11n_pose",
+    "pose_wrist_recall": 0.9595,
+    "x3d_oof_gate_passed": true,
+    "pose_oof_gate_passed": false,
+    "promoted_candidate": "v15_s2_anchor_3eq"
+  },
+  "jobs": [
+    {
+      "id": "L0_pose_x3d_probe",
+      "phase": "Phase 0",
+      "device": "Local-5070Ti",
+      "title": "YOLO11n-pose IR hand recall + X3D-M load + V14 OOF noise weights",
+      "status": "done",
+      "depends_on": [],
+      "metrics": {
+        "wrist_recall": 0.9595,
+        "hand_roi_mode": "yolo11n_pose",
+        "x3d_32f_ms": 17.04,
+        "noise_dw": 9
+      },
+      "notes": "Gate >= 80% wrist recall -> yolo11n_pose else ir_motion_centroid",
+      "updated_at": "2026-12-02 09:27:47"
+    },
+    {
+      "id": "C0_colab_smoke",
+      "phase": "Phase 0",
+      "device": "Colab-L4",
+      "title": "Unpack Drive tars + V-JEPA 2 ViT-L & VideoMAE-L smoke test",
+      "status": "done",
+      "depends_on": [],
+      "metrics": {
+        "gpu": "L4-24GB",
+        "vjepa2": "ok"
+      },
+      "notes": "Auto-fallback to VideoMAE-Large-K710 if V-JEPA2 fails"
+    },
+    {
+      "id": "L1_build_caches",
+      "phase": "Phase 1",
+      "device": "Local-5070Ti",
+      "title": "Build 32f-192-IRC + 16f-224-Hand-IRC + optional Pose-16f caches",
+      "status": "done",
+      "depends_on": [
+        "L0_pose_x3d_probe"
+      ],
+      "metrics": {
+        "hand_roi_mode": "yolo11n_pose"
+      },
+      "notes": "Uses Phase 0 hand_roi_mode decision",
+      "updated_at": "2026-12-02 09:38:31"
+    },
+    {
+      "id": "L2_x3d_32f_oof",
+      "phase": "Phase 1",
+      "device": "Local-5070Ti",
+      "title": "32f X3D-M (3.8M) 4-fold OOF + Full + OOF complementarity check",
+      "status": "done",
+      "depends_on": [
+        "L1_build_caches"
+      ],
+      "metrics": {
+        "x3d_oof_f1": 59.75,
+        "v14_oof_f1": 65.79,
+        "blend_oof_f1": 66.43
+      },
+      "notes": "Z-Score KD from super_oof_v14 + noise weights",
+      "updated_at": "2026-12-02 11:38:04"
+    },
+    {
+      "id": "L3_pose_head_oof",
+      "phase": "Phase 1",
+      "device": "Local-5070Ti",
+      "title": "2.0M PoseKinematicsNet 4-fold OOF + Full (if wrist recall >= 80%)",
+      "status": "done",
+      "depends_on": [
+        "L1_build_caches"
+      ],
+      "metrics": {
+        "pose_oof_f1": 35.19,
+        "blend_oof_f1": 65.84
+      },
+      "notes": "Skipped automatically if hand_roi_mode != yolo11n_pose",
+      "updated_at": "2026-12-02 11:40:41"
+    },
+    {
+      "id": "C1_vjepa2_vitl_oof",
+      "phase": "Phase 1",
+      "device": "Colab-L4",
+      "title": "Offline Giant Teacher 1: V-JEPA2 ViT-L-SSv2 (300M) 4-fold OOF",
+      "status": "done",
+      "depends_on": [
+        "C0_colab_smoke"
+      ],
+      "metrics": {
+        "fold0_acc": 75.0,
+        "fold0_f1": 68.86,
+        "oof_acc": 71.73,
+        "oof_f1": 65.78
+      },
+      "notes": "Training-only distillation teacher; zero inference params",
+      "updated_at": "2026-12-02 15:57:25"
+    },
+    {
+      "id": "C2_vmae_large_ssv2_oof",
+      "phase": "Phase 1",
+      "device": "Colab-L4",
+      "title": "Offline Giant Teacher 2: VideoMAE-Large-SSv2 (304M) 4-fold OOF",
+      "status": "skipped",
+      "depends_on": [
+        "C0_colab_smoke"
+      ],
+      "metrics": {},
+      "notes": "HF repo unavailable; skipped cleanly"
+    },
+    {
+      "id": "C3_merge_super_v15",
+      "phase": "Phase 1",
+      "device": "Colab-L4",
+      "title": "Merge Super-Teacher V15 OOF + noise_weights_v15.json -> Drive",
+      "status": "done",
+      "depends_on": [
+        "C1_vjepa2_vitl_oof",
+        "C2_vmae_large_ssv2_oof"
+      ],
+      "metrics": {
+        "oof_acc": 74.84,
+        "oof_f1": 69.83,
+        "weights": [
+          0.6595,
+          0.3405
+        ]
+      },
+      "notes": "Weights fit strictly on 1995 train OOF (zero val leakage)",
+      "updated_at": "2026-12-02 15:57:25"
+    },
+    {
+      "id": "L4_ssv2_vitb_v14kd",
+      "phase": "Phase 2",
+      "device": "Local-5070Ti",
+      "title": "SSv2-ViT-B (86.5M) Dual-View 16f Z-Score KD (from V14 OOF)",
+      "status": "failed",
+      "depends_on": [
+        "L2_x3d_32f_oof"
+      ],
+      "metrics": {},
+      "notes": "Fixed transformers-free loader + exact 1.4x cache",
+      "updated_at": "2026-12-02 11:45:05"
+    },
+    {
+      "id": "L4b_hand_roi_vitb_v14kd",
+      "phase": "Phase 2",
+      "device": "Local-5070Ti",
+      "title": "K710 Dual-View ViT-B (1.4x Full + 95.95% Pose Hand-ROI, Z-Score KD)",
+      "status": "done",
+      "depends_on": [
+        "L4_ssv2_vitb_v14kd"
+      ],
+      "metrics": {
+        "best_epoch": 13,
+        "best_val_acc": 75.5365,
+        "best_val_score": 146.9885,
+        "swa_val_acc": 75.5365,
+        "swa_val_f1": 71.5025,
+        "elapsed_sec": 3569.2
+      },
+      "notes": "Runs while Colab trains Phase 1; feeds Agentic Hand Zoom",
+      "updated_at": "2026-12-02 12:44:45"
+    },
+    {
+      "id": "L4c_focus_queries_v14kd",
+      "phase": "Phase 2",
+      "device": "Local-5070Ti",
+      "title": "K710 Dual-View ViT-B + FocusQueries (q=4, Z-Score KD)",
+      "status": "done",
+      "depends_on": [
+        "L4b_hand_roi_vitb_v14kd"
+      ],
+      "metrics": {
+        "best_epoch": 14,
+        "best_val_acc": 75.5365,
+        "best_val_score": 146.422,
+        "swa_val_acc": 75.5365,
+        "swa_val_f1": 71.2854,
+        "elapsed_sec": 3590.5
+      },
+      "notes": "FocusVideo-inspired local action queries ablation",
+      "updated_at": "2026-12-02 13:44:49"
+    },
+    {
+      "id": "C4_v15_k710_soup",
+      "phase": "Phase 2",
+      "device": "Colab-L4",
+      "title": "3-seed V15 Dual-View ViT-B (K710 + Super-V15 + Z-Score KD) -> Uniform Soup",
+      "status": "running",
+      "depends_on": [
+        "C3_merge_super_v15"
+      ],
+      "metrics": {},
+      "notes": "Seeds 42/101/202, class_power 0.45/0.50/0.55, 0.85-1.0 scale jitter",
+      "updated_at": "2026-12-02 15:57:25"
+    },
+    {
+      "id": "C5_v15_k710_hand_roi",
+      "phase": "Phase 2",
+      "device": "Colab-L4",
+      "title": "V15 Dual-View ViT-B (Full + Hand-ROI view, Super-V15 + Z-Score KD)",
+      "status": "pending",
+      "depends_on": [
+        "C4_v15_k710_soup"
+      ],
+      "metrics": {},
+      "notes": "Specialist for fine hand micro-actions & Agentic Zoom"
+    },
+    {
+      "id": "C6_v15_ssv2_student",
+      "phase": "Phase 2",
+      "device": "Colab-L4",
+      "title": "V15 Dual-View SSv2-ViT-B (Super-V15 + Z-Score KD + FocusQueries)",
+      "status": "pending",
+      "depends_on": [
+        "C5_v15_k710_hand_roi"
+      ],
+      "metrics": {},
+      "notes": "SSv2 initialization + FocusVideo-inspired local queries"
+    },
+    {
+      "id": "L5_v15_local_retrain",
+      "phase": "Phase 2",
+      "device": "Local-5070Ti",
+      "title": "Pull Super-V15 from Drive -> Re-distill 32f X3D-M + Pose/Hand ablation",
+      "status": "done",
+      "depends_on": [
+        "L4_ssv2_vitb_v14kd"
+      ],
+      "metrics": {},
+      "notes": "Polls Drive for super_oof_v15.npz & Colab soups",
+      "updated_at": "2026-12-02 18:53:54"
+    },
+    {
+      "id": "L6_agent_routing_eval",
+      "phase": "Phase 3",
+      "device": "Local-5070Ti",
+      "title": "Evaluate Single-Pass V15 vs 3 Agentic Routing architectures (A1/A2/A3)",
+      "status": "done",
+      "depends_on": [
+        "L5_v15_local_retrain"
+      ],
+      "metrics": {
+        "best": "v15_s2_anchor_3eq",
+        "val_acc": 75.9657,
+        "val_f1": 73.864,
+        "promoted": true
+      },
+      "notes": "Threshold tau fit strictly on OOF; L4 est <= 80ms",
+      "updated_at": "2026-12-02 18:58:54"
+    },
+    {
+      "id": "L7_package_and_verify",
+      "phase": "Phase 3",
+      "device": "Local-5070Ti",
+      "title": "Promotion Gate + Package submission/v15-candidate + Offline/466-Val check",
+      "status": "done",
+      "depends_on": [
+        "L6_agent_routing_eval"
+      ],
+      "metrics": {
+        "val_acc": 75.9657,
+        "val_f1": 73.864
+      },
+      "notes": "Only promotes if OOF+Val beat 75.54%/73.03% by >= +0.4% and L4 <= 80ms",
+      "updated_at": "2026-12-02 18:58:55"
+    }
+  ],
+  "updated_at": "2026-12-02 18:58:55"
+}
