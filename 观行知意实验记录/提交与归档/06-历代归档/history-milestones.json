@@ -1,0 +1,233 @@
+{
+  "packages": [
+    {
+      "id": "f51f1166dfe8bc2a39d1ae40",
+      "aliases": [
+        "submission/initial16-20261020-5ep"
+      ],
+      "code": "submission/initial16-20261020-5ep/code.zip",
+      "code_sha256": "bc0ce2224627cabe638b1742232800867ff98a77fdc93904dc1d6b64b8fc1aa1",
+      "code_bytes": 29641,
+      "weights": "submission/initial16-20261020-5ep/model.pt",
+      "weights_sha256": "790eb423cb22b46b0dcfcc1c28171e2018c114a56cb337875ed3f24ff5008538",
+      "weights_bytes": 254409699,
+      "first_wave_result": "results/initial16-20261020-5ep-1/metrics.json",
+      "milestone": "V1 基线",
+      "selected_alias": "submission/initial16-20261020-5ep"
+    },
+    {
+      "id": "f1565bde6c5dd32aa6a4f7a0",
+      "aliases": [
+        "submission/crop32-flip-v2-20261025",
+        "submission/optimized-20261025"
+      ],
+      "code": "submission/crop32-flip-v2-20261025/code.zip",
+      "code_sha256": "80b43198808c2ac20bd2c3262e4cf78cd4367148221188f74fff2b0e037d397d",
+      "code_bytes": 5073564,
+      "weights": "submission/crop32-flip-v2-20261025/model.pt",
+      "weights_sha256": "fbbe6f2cc391cfd28eb29682cc1300d397162a163e229bf456f2a94ea28aa57b",
+      "weights_bytes": 254409827,
+      "first_wave_result": null,
+      "milestone": "V2 人物裁剪",
+      "selected_alias": "submission/optimized-20261025"
+    },
+    {
+      "id": "473d8b735f5358b30754d576",
+      "aliases": [
+        "submission/fusion-v3-20261025",
+        "submission/optimized-generalize-20261025",
+        "submission/观行知意_最新模型与源码_20261027"
+      ],
+      "code": "submission/fusion-v3-20261025/code.zip",
+      "code_sha256": "4489adbbc3c747f0f464c0893ab74b668d4efd22e5e237c3ed5cd69eb20cb0e3",
+      "code_bytes": 5091459,
+      "weights": "submission/fusion-v3-20261025/model.pt",
+      "weights_sha256": "f752745af1d63a0c546d8f70d430234dd0de6bbc6a6fc5c83b2b3161d45d793d",
+      "weights_bytes": 380738024,
+      "first_wave_result": null,
+      "milestone": "V3 R34 + Swin-T",
+      "selected_alias": "submission/fusion-v3-20261025"
+    },
+    {
+      "id": "08d82147b532013e7b325e50",
+      "aliases": [
+        "submission/ablation-v4-fusion-20261027",
+        "submission/观行知意_第四轮模型与源码_20261027"
+      ],
+      "code": "submission/ablation-v4-fusion-20261027/code.zip",
+      "code_sha256": "5986db4a15d19be07eec4303442c84a48e8a0d2f962a6cb2e46db7d8c25331ea",
+      "code_bytes": 5103866,
+      "weights": "submission/ablation-v4-fusion-20261027/model.pt",
+      "weights_sha256": "cac267050000180cc2af936c7ae7c17c0c319569bdcfae013a5be72b1cf69b10",
+      "weights_bytes": 380738024,
+      "first_wave_result": null,
+      "milestone": "V4 融合消融定型",
+      "selected_alias": "submission/ablation-v4-fusion-20261027"
+    },
+    {
+      "id": "039d88abd5f04e4721da35ce",
+      "aliases": [
+        "submission/continue-v5-20261106"
+      ],
+      "code": "submission/continue-v5-20261106/code.zip",
+      "code_sha256": "af23830cc25d451f1c55ff669460fb791a819826ec550932495e8a6dba3f7032",
+      "code_bytes": 5103866,
+      "weights": "submission/continue-v5-20261106/model.pt",
+      "weights_sha256": "77f2d1c2074aaf83dba0991c71baece385c1bc87e01cd3f8a5242a2478315d68",
+      "weights_bytes": 380738024,
+      "first_wave_result": null,
+      "milestone": "V5 R34 续训",
+      "selected_alias": "submission/continue-v5-20261106"
+    },
+    {
+      "id": "ef62841872976c955b226817",
+      "aliases": [
+        "submission/candidates-v6-fusion-20261106"
+      ],
+      "code": "submission/candidates-v6-fusion-20261106/code.zip",
+      "code_sha256": "32ae6f145c9eb1bb6ad2b1cc81aa7f66247fe61c1a05ebacef90918588ecc8f6",
+      "code_bytes": 5136373,
+      "weights": "submission/candidates-v6-fusion-20261106/model.pt",
+      "weights_sha256": "574d9f1abd8d08a76fab47362ac5151cd0ca4cc4d8dfa24ad40c7c76e266ac49",
+      "weights_bytes": 393272221,
+      "first_wave_result": null,
+      "milestone": "V6 异构骨干试验",
+      "selected_alias": "submission/candidates-v6-fusion-20261106"
+    },
+    {
+      "id": "ad9a46962cf30b66a6591f9a",
+      "aliases": [
+        "submission/fusion-videomae2-r34-v7-20261114"
+      ],
+      "code": "submission/fusion-videomae2-r34-v7-20261114/code.zip",
+      "code_sha256": "ffc62e7393c28d9adc392ee04033d28dbd705423264f3ddfb0399fbe00e771ad",
+      "code_bytes": 5147198,
+      "weights": "submission/fusion-videomae2-r34-v7-20261114/model.pt",
+      "weights_sha256": "4d4e2295d7b1f024382ef423ad4bf991f0354685e78c8882a65a40075f4a3508",
+      "weights_bytes": 342809151,
+      "first_wave_result": null,
+      "milestone": "V7 VideoMAE ViT-S",
+      "selected_alias": "submission/fusion-videomae2-r34-v7-20261114"
+    },
+    {
+      "id": "54b06e7c1a60a9a96e46891a",
+      "aliases": [
+        "submission/v8-input-resolution-20261123/crop192-control"
+      ],
+      "code": "submission/v8-input-resolution-20261123/crop192-control/code.zip",
+      "code_sha256": "9bd60e5582a7117c8f18913d6c0fa996c70f07314d98404cbe4516e0de93ee9e",
+      "code_bytes": 5170633,
+      "weights": "submission/v8-input-resolution-20261123/crop192-control/model.pt",
+      "weights_sha256": "d77ab2de4382d421cf7a1e07cb4ba2c89fb2da7bde057b144dde521750eb7c88",
+      "weights_bytes": 88624111,
+      "first_wave_result": null,
+      "milestone": "V8 单模型蒸馏",
+      "selected_alias": "submission/v8-input-resolution-20261123/crop192-control"
+    },
+    {
+      "id": "2432c786a34228bcbe1545c5",
+      "aliases": [
+        "submission/v8-ensemble-7403-20261127"
+      ],
+      "code": "submission/v8-ensemble-7403-20261127/code.zip",
+      "code_sha256": "f00df54ccde8666e452a3c0ddccd409eb62406cb601d83ff075f26e2ac61fc79",
+      "code_bytes": 5174249,
+      "weights": "submission/v8-ensemble-7403-20261127/model.pt",
+      "weights_sha256": "60a021e6afca6cdc67ee032e7ac69bae3cbe6291e1b663f9ab64b179dcb456d0",
+      "weights_bytes": 265851175,
+      "first_wave_result": null,
+      "milestone": "V8 三个 ViT-S 融合",
+      "selected_alias": "submission/v8-ensemble-7403-20261127"
+    },
+    {
+      "id": "b4fd0bbf4c6ffa0846b9f16c",
+      "aliases": [
+        "submission/v8-vitb-swa-7468-20261130"
+      ],
+      "code": "submission/v8-vitb-swa-7468-20261130/code.zip",
+      "code_sha256": "97ebbe78db1ba97e1161b3768993da623343c03560b293faedfcec1f84eeac0c",
+      "code_bytes": 5181041,
+      "weights": "submission/v8-vitb-swa-7468-20261130/model.pt",
+      "weights_sha256": "9c8a9750e8ff796b2911664e1b00d0edcb53dcb58c613a74e857df59d0bba960",
+      "weights_bytes": 347060079,
+      "first_wave_result": null,
+      "milestone": "V8 ViT-B 和 SWA",
+      "selected_alias": "submission/v8-vitb-swa-7468-20261130"
+    },
+    {
+      "id": "5757ab53c013839b6402f720",
+      "aliases": [
+        "submission/v8-vitb-split32-7511-20261130"
+      ],
+      "code": "submission/v8-vitb-split32-7511-20261130/code.zip",
+      "code_sha256": "3b590b8dc011732a04c4011f11b4792df8c2655c6c1417673a77361325a9e82f",
+      "code_bytes": 5182148,
+      "weights": "submission/v8-vitb-split32-7511-20261130/model.pt",
+      "weights_sha256": "65587847bcff2c4842c2ab42e8c98c196be157699bad69cc8ef24df4cb274e63",
+      "weights_bytes": 382252527,
+      "first_wave_result": null,
+      "milestone": "V8 共享主干与 32 帧尾支",
+      "selected_alias": "submission/v8-vitb-split32-7511-20261130"
+    },
+    {
+      "id": "298ef1948fcbba2f2d17dd79",
+      "aliases": [
+        "submission/v8-vitb-3branch-7639-20261130"
+      ],
+      "code": "submission/v8-vitb-3branch-7639-20261130/code.zip",
+      "code_sha256": "5de81a5333ffb316489979951c7ceec0c66e79ef5d2008da26fbfc3063888641",
+      "code_bytes": 5185510,
+      "weights": "submission/v8-vitb-3branch-7639-20261130/model.pt",
+      "weights_sha256": "c66505a0ef184f71cdf413d0649ea5036be28740b3f48f5816c5f25bec9bc194",
+      "weights_bytes": 385457487,
+      "first_wave_result": "results/v8-vitb-3branch-7639-20261130-1/metrics.json",
+      "milestone": "V8 三分支冠军",
+      "selected_alias": "submission/v8-vitb-3branch-7639-20261130"
+    },
+    {
+      "id": "ba22238a380351e1766e6772",
+      "aliases": [
+        "submission/v9-vitb-oofdkd-dynjet-lora32-20261201"
+      ],
+      "code": "submission/v9-vitb-oofdkd-dynjet-lora32-20261201/code.zip",
+      "code_sha256": "ebec00c30eae0bc93ce00e3b5725ecd1701ea4b161e5dcedff5aa6e92ea83390",
+      "code_bytes": 5159671,
+      "weights": "submission/v9-vitb-oofdkd-dynjet-lora32-20261201/model.pt",
+      "weights_sha256": "1b51d4210d226e2fba2829e45eb18ab1501264c6582ad65fad27a1d9f72b6a80",
+      "weights_bytes": 358560223,
+      "first_wave_result": null,
+      "milestone": "V9 OOF 蒸馏对照",
+      "selected_alias": "submission/v9-vitb-oofdkd-dynjet-lora32-20261201"
+    },
+    {
+      "id": "60549c68d83a50fca2e3533e",
+      "aliases": [
+        "submission/v14-dualview-champion-20261202"
+      ],
+      "code": "submission/v14-dualview-champion-20261202/code.zip",
+      "code_sha256": "acb641bec1937b3ef9a5a69e2e9feb78c3c66f733e132f3e95ca589931918044",
+      "code_bytes": 5060978,
+      "weights": "submission/v14-dualview-champion-20261202/model.pt",
+      "weights_sha256": "4fdef5b04544020b40caea837a13ef132279c4b58a688fd1114b0eb6f6172cc6",
+      "weights_bytes": 355854947,
+      "first_wave_result": null,
+      "milestone": "V14 双视图冠军",
+      "selected_alias": "submission/v14-dualview-champion-20261202"
+    },
+    {
+      "id": "89339f64e961c8d04960701b",
+      "aliases": [
+        "submission/v15-champion-20261202"
+      ],
+      "code": "submission/v15-champion-20261202/code.zip",
+      "code_sha256": "5040d39b4c76f9cbea9771ce720bca751ce2e108b16e43f729767616af6202b5",
+      "code_bytes": 5060978,
+      "weights": "submission/v15-champion-20261202/model.pt",
+      "weights_sha256": "7fe24aa2350cfff2eab893bb9ffd19023c9438b8cfaef832708258084e3e7e66",
+      "weights_bytes": 355869531,
+      "first_wave_result": "results/v15-champion-20261202-1/metrics.json",
+      "milestone": "V15 双视图冠军",
+      "selected_alias": "submission/v15-champion-20261202"
+    }
+  ]
+}

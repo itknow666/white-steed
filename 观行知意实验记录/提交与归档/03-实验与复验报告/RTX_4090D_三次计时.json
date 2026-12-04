@@ -1,0 +1,97 @@
+{
+  "standard": {
+    "baseline": {
+      "mode": "v15-score-standard-baseline-1",
+      "gpu": "NVIDIA GeForce RTX 4090 D",
+      "torch": "2.5.1+cu118",
+      "python": "3.10.20",
+      "total": 466,
+      "parameters": 63514700,
+      "early": 0,
+      "routed": 0,
+      "single_exits": 0,
+      "additional_exits": 0,
+      "intermediate_exits": 0,
+      "detector_probe_reductions": 0,
+      "first_exit_config": null,
+      "additional_exit_config": null,
+      "mid_exit_config": null,
+      "mean_latency_ms": 98.22030755821415,
+      "p95_latency_ms": 114.10925108939408,
+      "first_sample_ms": 318.70337575674057,
+      "elapsed_seconds": 54.3831733437255,
+      "offline": true,
+      "correct": 295,
+      "accuracy": 63.30472103004292,
+      "macro_f1": 57.522897281200265,
+      "timing_runs_ms": [
+        99.34186949644999,
+        98.22030755821415,
+        97.3732444147269
+      ]
+    },
+    "v15": {
+      "mode": "v15-score-standard-v15-1",
+      "gpu": "NVIDIA GeForce RTX 4090 D",
+      "torch": "2.5.1+cu118",
+      "python": "3.10.20",
+      "total": 466,
+      "parameters": 91567844,
+      "early": 0,
+      "routed": 0,
+      "single_exits": 0,
+      "additional_exits": 0,
+      "intermediate_exits": 0,
+      "detector_probe_reductions": 0,
+      "first_exit_config": null,
+      "additional_exit_config": null,
+      "mid_exit_config": null,
+      "mean_latency_ms": 76.86923830619743,
+      "p95_latency_ms": 90.5389478430152,
+      "first_sample_ms": 213.91547843813896,
+      "elapsed_seconds": 44.39421404339373,
+      "offline": true,
+      "correct": 354,
+      "accuracy": 75.9656652360515,
+      "macro_f1": 73.8558234513992,
+      "timing_runs_ms": [
+        76.91072089777839,
+        76.60800325133468,
+        76.86923830619743
+      ]
+    },
+    "v8": {
+      "mode": "v15-score-standard-v8-1",
+      "gpu": "NVIDIA GeForce RTX 4090 D",
+      "torch": "2.5.1+cu118",
+      "python": "3.10.20",
+      "total": 466,
+      "parameters": 98973064,
+      "early": 409,
+      "routed": 0,
+      "single_exits": 345,
+      "additional_exits": 0,
+      "intermediate_exits": 0,
+      "detector_probe_reductions": 0,
+      "first_exit_config": {
+        "margin": 0.55,
+        "min_probability": 0.58
+      },
+      "additional_exit_config": {},
+      "mid_exit_config": null,
+      "mean_latency_ms": 93.63735701928857,
+      "p95_latency_ms": 173.48466403782368,
+      "first_sample_ms": 446.4170513674617,
+      "elapsed_seconds": 57.0721226548776,
+      "offline": true,
+      "correct": 355,
+      "accuracy": 76.18025751072962,
+      "macro_f1": 73.01606513961391,
+      "timing_runs_ms": [
+        101.80025638071119,
+        93.63735701928857,
+        92.76016879105761
+      ]
+    }
+  }
+}

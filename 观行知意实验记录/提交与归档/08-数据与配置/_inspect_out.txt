@@ -1,0 +1,228 @@
+=== TOP RUNS (>=70%) ===
+73.61% (F1 70.15%) : v8-a-late-unfreeze-20261126\late-unfreeze
+73.61% (F1 70.13%) : v8-input-resolution-20261123\crop192-control
+73.61% (F1 70.13%) : v8-a-lora-lastblocks-20261126\lora-last
+73.61% (F1 70.12%) : v8-teacher-transfer-20261122\kd-non-target
+73.61% (F1 70.12%) : v8-sensor-robustness-20261122\depth-adapters
+73.61% (F1 70.12%) : v8-sensor-robustness-20261122\adapters
+73.61% (F1 70.12%) : v8-modality-dropout-20261123\adapter-control
+73.61% (F1 70.12%) : v8-modality-balance-20261122\static-balance
+73.61% (F1 70.12%) : v8-modality-balance-20261122\clip-balance-ir
+73.61% (F1 70.12%) : v8-modality-balance-20261122\clip-balance-defect
+73.61% (F1 70.12%) : v8-modality-balance-20261122\clip-balance
+73.61% (F1 70.12%) : v8-modality-balance-20261122\adapters-control
+73.61% (F1 70.12%) : v8-local-reliability-20261122\local-task
+73.61% (F1 70.12%) : v8-late-adapters-20261123\frozen-latetemporal
+73.61% (F1 70.12%) : v8-late-adapters-20261123\frozen-latespatial
+73.61% (F1 70.12%) : v8-late-adapters-20261123\frozen-latepoint
+73.61% (F1 70.12%) : v8-late-adapters-20261123\frozen-latejoint
+73.61% (F1 70.12%) : v8-centered-direction-20261122\centered-direction
+73.61% (F1 70.12%) : v8-centered-direction-20261122\centered-ce
+73.61% (F1 70.10%) : v8-a1-depthfreeze-lr-20261126\low-seed43
+73.61% (F1 70.09%) : v8-ir-depth-repair-20261122\repair-ce
+73.39% (F1 69.98%) : v8-distill-stability-20261122\rescaled-three
+73.39% (F1 69.93%) : v8-matched-view-20261122\augmented
+73.39% (F1 69.93%) : v8-a1-depthfreeze-longer-20261126\freeze_depth-seed44
+73.39% (F1 69.92%) : v8-distill-stability-20261122\average-seed42-43
+73.39% (F1 69.88%) : v8-late-adapters-20261123\full-latepoint
+73.39% (F1 69.88%) : v8-depth-attenuation-20261123\attenuation-fixed
+73.39% (F1 69.86%) : v8-a1-depthfreeze-lr-20261126\low-seed42
+73.39% (F1 69.86%) : v8-a1-depthfreeze-longer-20261126\freeze_depth-seed42
+73.39% (F1 69.85%) : v8-ir-depth-repair-20261122\repair-strong
+73.39% (F1 69.85%) : v8-ir-depth-repair-20261122\repair-latent
+73.39% (F1 69.82%) : v8-local-reliability-20261122\adapters-defect
+73.39% (F1 69.81%) : v8-matched-view-20261122\offline-control
+73.39% (F1 69.77%) : v8-shared-continue-20261126\control
+73.39% (F1 69.77%) : v8-depth-cue-20261126\control
+
+=== inference.py (129 lines) ===
+1: """与赛事Model接口兼容；只加载本地参数，支持同步人物裁剪及翻转平均。"""
+2: from contextlib import nullcontext
+3: from pathlib import Path
+4: import numpy as np
+5: import torch
+6: from raw_model import RawModel
+7: from depth_ir_io import sample_frame_lists, read_frame_lists, uniform_indices
+8: from build_cache import crop_window
+9: 
+10: 
+11: class Model:
+12:     def __init__(self, config, device):
+13:         self.config, self.device = dict(config), str(device)
+14:         architecture = config.get('architecture', 'r34')
+15:         self.components = config.get('components', []) if architecture == 'ensemble' else []
+16:         if architecture == 'ensemble':
+17:             if not 2 <= len(self.components) <= 3:
+18:                 raise ValueError('Expected two or three explicitly configured components')
+19:             self.model = torch.nn.ModuleList([self._classifier(s['architecture']) for s in self.components])
+20:             weights = [float(s['weight']) for s in self.components]
+21:             if any(not torch.isfinite(torch.tensor(w)) or w < 0 for w in weights) or sum(weights) <= 0:
+22:                 raise ValueError('Invalid component weights')
+23:         elif architecture == 'swin3dt':
+24:             from video_swin import VideoSwin
+25:             self.model = VideoSwin()
+26:         elif architecture in ['x3d_m','tsm_r50','mvit_v2_s','uniformer_s','c3d']:
+27:             self.model = self._classifier(architecture)
+28:         else:
+29:             self.model = RawModel(channels=int(config.get('channels', 4)), pretrained=None)
+30:         self.model.load_state_dict(torch.load(config['weights_path'], map_location='cpu', weights_only=True), strict=True)
+31:         self.model.to(device).eval()
+32:         if self.device.startswith('cuda') and config.get('channels_last_3d', True):
+33:             self.model.to(memory_format=torch.channels_last_3d)
+34:         self.parameters = sum(p.numel() for p in self.model.parameters())
+35:         self.detector = None
+36:         if config.get('person_crop', False):
+37:             from ultralytics import YOLO
+38:             directory = Path(config.get('package_dir', Path(__file__).parent)).resolve()
+39:             detector_path = (directory/config['detector_file']).resolve()
+40:             if not detector_path.is_relative_to(directory) or not detector_path.is_file():
+41:                 raise ValueError('Missing local detector file')
+42:             self.detector = YOLO(str(detector_path))
+43:             self.parameters += sum(p.numel() for p in self.detector.model.parameters())
+44:         if self.parameters > 100_000_000:
+45:             raise ValueError('Inference parameters exceed 100M')
+46: 
+47:     @staticmethod
+48:     def _classifier(name):
+49:         if name == 'r34':
+50:             return RawModel(channels=4,pretrained=None)
+51:         if name == 'swin3dt':
+52:             from video_swin import VideoSwin
+53:             return VideoSwin()
+54:         if name == 'c3d':
+55:             from c3d_model import Candidate
+56:             return Candidate('c3d')
+57:         from candidate_models import Candidate
+58:         return Candidate(name)
+59: 
+60:     @torch.inference_mode()
+61:     def _paths_crop(self, sample_path, all_scales=False):
+62:         depth, ir = sample_frame_lists(sample_path)
+63:         scales = {float(self.config.get('crop_scale',1.4))}
+64:         if all_scales:
+65:             scales.update(float(s.get('crop_scale',1.4)) for s in self.components)
+66:         if any(not np.isfinite(s) or s < 1 for s in scales):
+67:             raise ValueError('Invalid crop scale')
+68:         crops = {s:None for s in scales}
+69:         if self.detector is not None:
+70:             probes = [str(ir[int(i)]) for i in sorted(set(uniform_indices(len(ir), 8).tolist()))]
+71:             boxes = []
+72:             # 与官方缓存生成器相同的conf、imgsz和裁剪算法；GPU仅加快运算。
+73:             for result in self.detector.predict(probes, classes=[0], conf=.25, imgsz=640,
+74:                     verbose=False, device=self.device):
+75:                 height, width = result.orig_shape
+76:                 if len(result.boxes):
+77:                     boxes.append(result.boxes.xyxy[result.boxes.conf.argmax()].tolist())
+78:             if boxes:
+79:                 for scale in scales:
+80:                     if scale == 1.4:
+81:                         crops[scale] = crop_window(boxes, width, height)
+82:                     else:
+83:                         from crop_policy import crop_window_scaled
+84:                         crops[scale] = crop_window_scaled(boxes,width,height,scale)
+85:         crop = crops if all_scales else crops[float(self.config.get('crop_scale',1.4))]
+86:         return depth, ir, crop
+87: 
+88:     @torch.inference_mode()
+89:     def prepare(self, sample_path):
+90:         depth, ir, crop = self._paths_crop(sample_path)
+91:         return self._input(depth, ir, crop, self.config)
+92: 
+93:     def _input(self, depth, ir, crop, spec):
+94:         x = read_frame_lists(depth, ir, frames=int(spec.get('frames',16)), size=int(spec.get('size',128)),
+95:                              crop=crop, depth_mode='color', include_ir=True)
+96:         if spec.get('ir_contrast',False):
+97:             from ir_contrast import enhance
+98:             x = enhance(np.rint(x*255).astype(np.uint8)).astype(np.float32)/255.
+99:         return x
+100: 
+101:     @torch.inference_mode()
+102:     def predict(self, sample_path):
+103:         if self.components:
+104:             # 两个分类器共享同一次人物定位；全部参数在初始化时统一计数。
+105:             depth, ir, crops = self._paths_crop(sample_path, all_scales=True)
+106:             scores, total = None, 0.
+107:             for classifier, spec in zip(self.model, self.components):
+108:                 x = self._input(depth, ir, crops[float(spec.get('crop_scale',1.4))], spec)
+109:                 value = self._scores(classifier, x, bool(spec.get('flip_tta', False)))
+110:                 weight = float(spec['weight'])
+111:                 scores = value*weight if scores is None else scores+value*weight
+112:                 total += weight
+113:             return (scores/total).cpu().tolist()
+114:         x = self.prepare(sample_path)
+115:         return self._scores(self.model, x, bool(self.config.get('flip_tta', False))).cpu().tolist()
+116: 
+117:     def _scores(self, classifier, x, flip):
+118:         tensor = torch.from_numpy(x).unsqueeze(0).to(self.device)
+119:         if flip:
+120:             tensor = torch.cat([tensor, tensor.flip(-1)], dim=0)
+121:         if self.device.startswith('cuda') and self.config.get('channels_last_3d', True):
+122:             tensor = tensor.contiguous(memory_format=torch.channels_last_3d)
+123:         context = torch.autocast('cuda', dtype=torch.float16) if self.device.startswith('cuda') and self.config.get('amp', True) else nullcontext()
+124:         with context:
+125:             logits = classifier(tensor)
+126:         if not torch.isfinite(logits).all():
+127:             raise ValueError('Nonfinite output')
+128:         # 两个视角共享同一模型，不增加参数；概率平均须与训练验证保持一致。
+129:         return logits.float().softmax(1).mean(0)
+
+=== README.md (first 60 lines) ===
+# 观行知意比赛工作区
+
+这是一个面向“学过CS50P、刚接触深度学习”的可运行起点。目标是把一段同步深度图和IR图像分类为40种日常动作之一。先理解数据和流程，再开展完整实验。
+
+
+## 继续优化后的最终模型
+
+完整验证准确率 **67.38%**，Macro F1 **61.55%**。最终包在`submission/optimized-generalize-20261025`；[新增探索与复验](runs/继续优化实验_20261025.md)。
+
+## 上一阶段优化模型 2026年10月25日
+
+完整验证准确率 **66.31%**，Macro F1 **59.88%**。
+
+[对照实验与运行说明](runs/优化训练结果_20261025.md)。权重、代码ZIP、完整CSV和可运行code目录在`submission/optimized-20261025`；初版仍保留。Linux参考环境尚未验证。
+
+## 已有初版模型 2026年10月20日
+
+已用全部1995段数据训练5轮，采用第5轮best_ema。完整466段公开验证集：**准确率54.72%，Macro F1 43.44%**。这是真实初版，不是smoke演示。
+
+- [训练结果和逐轮指标](runs/initial16-20261020-5ep/初版训练结果.md)
+- [类别表现和错例HTML](runs/initial16-20261020-5ep/validation-report.html)
+- 选定权重：`runs/initial16-20261020-5ep/best_ema.pt`；配置：同目录`inference-config.json`。
+- 完整预测：`runs/initial16-20261020-5ep/validation.csv`。
+- 可运行代码ZIP和单独model.pt：`submission/initial16-20261020-5ep/`，已通过本机离线加载检查。
+
+重新运行已训练模型（无需重训）：
+
+```powershell
+.\.venv\Scripts\python.exe tools/project.py predict --run runs/initial16-20261020-5ep
+```
+
+Linux参考环境与正式技术报告尚未完成；不要把验证集结果当成组织方封闭测试成绩。
+
+## 先做这三步
+
+在VS Code选择“文件 → 打开文件夹”，打开本目录。终端使用PowerShell，工作目录必须是项目根目录。
+
+```powershell
+# 1. 检查GPU环境，实际进行张量计算和反向传播。
+.\.venv\Scripts\python.exe tools/project.py check-env
+# 2. 查看你们的数据。生成runs/preview.png，点击图片即可查看。
+.\.venv\Scripts\python.exe tools/project.py preview
+# 3. 读取已完成的检查记录，再学习代码；不要立即重复长任务。
+Get-Content runs/验收记录.md -Encoding UTF8
+```
+
+VS Code右下角选择本项目`.venv\Scripts\python.exe`。按Ctrl+Shift+B可运行环境检查；按F5可调试数据预览。命令使用明确的解释器路径，不依赖是否激活环境。
+
+如果换电脑或环境丢失，执行`powershell -ExecutionPolicy Bypass -File environment/setup_windows.ps1`，详见环境说明。
+
+## 阅读顺序
+
+1. [赛题与交付](docs/01_赛题与交付.md)：我们要做什么、评分和限制。
+2. [物品与数据用途](docs/02_物品与数据用途.md)：每个目录、清单、图像、缓存、权重的用途。
+3. [学习路径](docs/03_学习路径.md)：按实际成果学习，不用先学完所有数学。
+4. [代码导读](docs/04_代码导读.md)：从输入到输出，读懂关键张量和训练步骤。
+5. [操作手册](docs/05_操作手册.md)：小规模检查、完整训练、预测、分析与打包。
+6. [AI协作](docs/06_AI协作.md)：复制提示词，让AI解释、排错和协助实验。
+7. [AutoDL复现](docs/07_AutoDL复现.md)：与官方环境对应的Linux操作。

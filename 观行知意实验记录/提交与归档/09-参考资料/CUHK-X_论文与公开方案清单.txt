@@ -1,0 +1,78 @@
+按你们这场规则重新整理过：下面这些网站都还能打开参考，但国际挑战赛的数据和在 CUHK-X 上训过的权重都不能直接拿来用。只能用本题提供的 Depth_Color 与 IR，以及 Kinetics、ImageNet、COCO YOLO 这类通用公开预训练。
+
+**建议优先打开**
+
+- [Dataset 页](https://openaiotlab.github.io/CUHK-X/dataset.html)，40 类、模态和长尾说明
+- [Observatory 数据浏览器](https://openaiotlab.github.io/CUHK-X/explorer/)，预览深度和红外长什么样
+- [论文 PDF](https://arxiv.org/pdf/2512.07136)，尤其 HAR 和跨被试部分；附录 A.5 是原始 16-bit 处理，你们已经是伪彩，不必再套那套阈值
+- [官方 SM 基线](https://github.com/openaiotlab/CUHK-X/tree/main/SM)，单路帧级 ResNet/ViT，可当对照，不是终点
+- [YE Mao 银牌仓库](https://github.com/EterHF/CUHKX-Small_Track-HAR)，4 通道 R(2+1)D 与你们配套示例最接近，只学方法，不用他们的权重
+- [kuokuant METHOD.md](https://github.com/kuokuant-oss/CUHK-X-Competition-Small-Model-Track/blob/main/METHOD.md)，伪彩、4 通道、采样和 TTA 写得很具体
+- [Lazyshu 中文教程](https://github.com/lzy-wj/Lazyshu-CUHKX-Small-Model/blob/main/docs/TUTORIAL_zh-CN.md) 和 [负结果](https://github.com/lzy-wj/Lazyshu-CUHKX-Small-Model/blob/main/docs/NEGATIVE_RESULTS.md)
+- [R(2+1)D 论文](https://arxiv.org/abs/1711.11248)、[VMZ 实现](https://github.com/facebookresearch/VMZ)，配套模型的通用实现和 Kinetics 预训练来源
+
+**官方网站与实验室**
+
+- [CUHK-X 项目主页](https://openaiotlab.github.io/CUHK-X/)
+- [Benchmarks & Results](https://openaiotlab.github.io/CUHK-X/benchmarks.html)
+- [Publications](https://openaiotlab.github.io/CUHK-X/publications.html)
+- [数据门户](https://aiot-public-dataset-cuhk-x.cuhkaiot.com/)，此前访问为 502，且完整官方数据不能当本题加练
+- [ANAI @ MobiCom 2025 幻灯](https://openaiotlab.github.io/CUHK-X/assets/awards/20251104ACPBest_pre.pdf)
+- [CUHK AIoT Lab](https://aiot.ie.cuhk.edu.hk/)、[成员](https://aiot.ie.cuhk.edu.hk/people/)、[论文列表](https://aiot.ie.cuhk.edu.hk/publications/)、[邢国良老师主页](https://staff.ie.cuhk.edu.hk/~glxing/)
+
+**官方 GitHub 与论文**
+
+- [openaiotlab 组织](https://github.com/openaiotlab)
+- [openaiotlab/CUHK-X](https://github.com/openaiotlab/CUHK-X)
+- [SM 基线说明](https://github.com/openaiotlab/CUHK-X/blob/main/SM/README.md)
+- [SM 训练脚本](https://github.com/openaiotlab/CUHK-X/blob/main/SM/Code/rgb/train_models_cross_multi.py)，里面有 `Depth_Color` / `IR` 的目录映射
+- [openaiotlab/CUHK-X-Challenge](https://github.com/openaiotlab/CUHK-X-Challenge)
+- [arXiv:2512.07136](https://arxiv.org/abs/2512.07136)
+- [ACM 正式文献](https://dl.acm.org/doi/10.1145/3745756.3809209)，此前有时打不开，用 arXiv 即可
+- [MACS 采集系统论文](https://dl.acm.org/doi/10.1145/3812835.3814985)，对训练帮助有限
+- [MMTA (arXiv:2610.17856)](https://arxiv.org/abs/2610.17856)，后续引用工作，不是本题方案
+
+**与 Depth_Color + IR 最相关的方案（只学方法，不用其 CUHK-X 权重）**
+
+- [YE Mao 银牌仓库](https://github.com/EterHF/CUHKX-Small_Track-HAR)、[中文 README](https://github.com/EterHF/CUHKX-Small_Track-HAR/blob/main/README.zh-CN.md)、[技术报告 PDF](https://github.com/EterHF/CUHKX-Small_Track-HAR/blob/main/docs/public/TECHNICAL_REPORT.pdf)
+- [kuokuant-oss 仓库](https://github.com/kuokuant-oss/CUHK-X-Competition-Small-Model-Track)，明确以 Depth+IR 为主视觉
+- [K-KUNO 笔记本：YOLO 裁剪 + R(2+1)D](https://www.kaggle.com/code/phuongncn/lb-0-711-yolo-person-crop-r2plus1d-100mb)，方法可看，权重若在 CUHK-X 上训过则不能用
+- [YOLO for CUHK-X 笔记本](https://www.kaggle.com/code/kunaldesale2408/yolo-for-cuhk-x)，检测思路可看；检测器本身请改用 COCO 等通用权重
+- [Noahksz 冠军仓库](https://github.com/NoahOksuz/cuhk_smalltrack_solution)、[Zenodo 报告](https://doi.org/10.5281/zenodo.23614738)
+- [Noah 的 LinkedIn 说明](https://www.linkedin.com/posts/noah-deniz-oksuz-9b5107308_ubicomp-humanactivityrecognition-machinelearning-activity-7515349397803515906-UTQL)
+- [Lazyshu 仓库](https://github.com/lzy-wj/Lazyshu-CUHKX-Small-Model)、[技术报告](https://github.com/lzy-wj/Lazyshu-CUHKX-Small-Model/blob/main/docs/technical_report.pdf)、[版本谱系](https://github.com/lzy-wj/Lazyshu-CUHKX-Small-Model/blob/main/docs/RESEARCH_LINEAGE_zh-CN.md)
+- [Team Falcons](https://github.com/xiaokj37/cuhkx-falcons)，可看 VideoMAE 和双时间窗 TTA
+- [InSociEUP writeup](https://www.kaggle.com/competitions/cuhk-x-competition-small-model-track/writeups/full-solution-open-sourced-code-weights-and-writ)、[代码](https://github.com/SanTanBan/cuhkx-small-model-track)，伪标签那套不能用在组织方隐藏测试集上
+- [han jack72819 铜牌仓库](https://github.com/RuihanJia/cuhk-x-2026-small-model)，红外 VideoMAE 可作第二支路参考
+- [14th Place 热成像 baseline](https://www.kaggle.com/code/skomuro/cuhk-x-14th-place-0-8-thermal-baseline)，热成像你们没有，只适合看单模态能到什么水平
+- [MiyakoHAR](https://github.com/KUAS-ubicomp-lab/MiyakoHAR)
+- [OpenKaggle 研究归档](https://github.com/OpenKaggle/cuhk-x-research)
+
+**官方挑战赛页面（背景对照，数据不能加练）**
+
+- [挑战赛官网](https://openaiotlab.github.io/CUHK-X-Challenge/)
+- [赛题说明](https://openaiotlab.github.io/CUHK-X-Challenge/competition.html)、[规则](https://openaiotlab.github.io/CUHK-X-Challenge/rules.html)、[数据集划分](https://openaiotlab.github.io/CUHK-X-Challenge/dataset.html)
+- [时间线](https://openaiotlab.github.io/CUHK-X-Challenge/timeline.html)、[新闻](https://openaiotlab.github.io/CUHK-X-Challenge/news.html)
+- [决赛获奖](https://openaiotlab.github.io/CUHK-X-Challenge/results.html)、[公开榜快照](https://openaiotlab.github.io/CUHK-X-Challenge/leaderboard.html)、[leaderboard.json](https://openaiotlab.github.io/CUHK-X-Challenge/leaderboard.json)
+- [UbiComp/ISWC 2026 竞赛页](https://www.ubicomp.org/ubicomp-iswc-2026/cuhk-x-competition/)
+- [Kaggle 小模型赛道](https://www.kaggle.com/competitions/cuhk-x-competition-small-model-track)、[榜单](https://www.kaggle.com/competitions/cuhk-x-competition-small-model-track/leaderboard)、[Writeups](https://www.kaggle.com/competitions/cuhk-x-competition-small-model-track/writeups)
+- [Kaggle 大模型赛道](https://www.kaggle.com/competitions/cuhk-x-competition-large-model-track)、[Writeups](https://www.kaggle.com/competitions/cuhk-x-competition-large-model-track/writeups)
+- [小模型数据卡](https://huggingface.co/datasets/Kevin-Pal/CUHK-X_Small_Model_Track)，可对照文件夹含义，不能当本题额外训练数据
+
+**通用骨干（预训练通常可用）**
+
+- [VideoMAE](https://github.com/MCG-NJU/VideoMAE)
+- [VideoMAEv2](https://github.com/OpenGVLab/VideoMAEv2)
+- [NTU RGB+D / NTU RGB+D 120](https://rose1.ntu.edu.sg/dataset/actionRecognition/)、[数据处理仓库](https://github.com/shahroudy/NTURGB-D/)，经典深度动作识别对照，不是本题数据
+- [jackieliuforZD/17hand-object-](https://github.com/jackieliuforZD/17hand-object-)，做过 CUHK-X 深度图识别，可看预处理写法，权重和数据同样不能直接用
+
+**大模型赛道（借鉴价值较低，可看非 RGB 视频怎么喂给模型）**
+
+- [Salty Taro 冠军](https://github.com/SaltyTaro/cuhk-x-large-model-track)
+- [KURONAME 银牌](https://github.com/zmuxuny/KURONAME-CUHK-X-2026)
+- [azamat1ch 铜牌](https://github.com/azamat1ch/cuhk-x-large-3rd-place)
+- [Knight of Favonius](https://github.com/ladyFaye1998/cuhk-x-2026-large-model-track)
+- [Activity, Not Identity](https://github.com/smaniches/cuhk-x-2026-activity-not-identity)
+- [kira9292](https://github.com/kira9292/cuhk-x-large-model-track)
+
+你们这场赛题的规则页我是从截图里看的，没有单独的网址。本题数据包在规则里写的是 [百度网盘](https://pan.baidu.com/s/1AW7joSver7Qfu681xAOg8w?pwd=1pgi)（提取码 `1pgi`），文件名为 `wujie-classification-depth-ir-data.zip`，也可在比赛 QQ 群里取。X 上几乎没有 CUHK-X 的公开讨论；USTC Sea Star Nebula、Shuning Zhang 等公开榜头部队伍也没有找到公开仓库。
